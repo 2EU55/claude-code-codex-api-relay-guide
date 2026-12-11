@@ -72,3 +72,8 @@ wire_api = "responses"
 
 - 每日 775+ 家中转站自动化存活监测与 JSON 快照：[2EU55/ai-api-relay-monitor](https://github.com/2EU55/ai-api-relay-monitor)
 - 巨浪 AI 实时比价与防跑路官网：[https://jvlangai.com](https://jvlangai.com/?utm_campaign=tutorial-share)
+
+## 2026-12-12 Live Update (776 Relays Audited · 356 Online 45.9%)
+- **Enterprise 6% VAT Invoice Compliance**: [Enterprise Claude/GPT API 6% Invoice Guide](https://jvlangai.com/guides/enterprise-claude-api-invoice-compliance-2026?utm_source=github_repo&utm_campaign=tutorial-share)
+- **15 New 2026-12 Flagships (GPT-6.3 Astra / Gemini 4 / MiniMax M4 / GLM 5.4)**: [Live Price Matrix](https://jvlangai.com/guides/gpt-6-2-vs-gemini-4-api-price-comparison?utm_source=github_repo&utm_campaign=g1030-20) · [GPT-6.3 Astra Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_repo&utm_campaign=g1030-20)
+- **Zero-Install Remote MCP**: https://jvlangai.com/mcp · Live Uptime: [jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_repo&utm_campaign=g1030-20)

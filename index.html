@@ -77,9 +77,12 @@
         <tr><td><strong>Claude Code `401 invalid x-api-key`</strong></td><td>环境变量名错误或令牌分组未勾选 Claude</td><td>确认 `ANTHROPIC_AUTH_TOKEN` 并在站点后台开启 `aws-Claude` / `az-Claude` 分组</td></tr>
         <tr><td><strong>Claude / Cursor `429 / 529 Overloaded`</strong></td><td>共享低价号池并发打满或上游限流</td><td>切至近 30 天稳定站：<a href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share">241 家 Claude 稳定专区 →</a></td></tr>
         <tr><td><strong>Codex CLI `400 / wire_api` 失败</strong></td><td>中转站不支持 OpenAI `/v1/responses` 协议</td><td>在 `~/.codex/config.toml` 配置 `wire_api = "responses"` 并换 <a href="https://jvlangai.com/best/codex-api?utm_campaign=tutorial-share">166 家 Codex 稳定站 →</a></td></tr>
+        <tr><td><strong>Claude Code `400 Adaptive Thinking`</strong></td><td>2026 新版客户端开启 Adaptive Thinking 导致部分代理拒收</td><td>执行 `export CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1` 或换原生透传稳定站</td></tr>
+        <tr><td><strong>OpenAI `404 gpt-5 / o3`（12/11 停服）</strong></td><td>OpenAI 12/11 正式下线 gpt-5/o3（130 家站仍残留旧名）</td><td>切换 `gpt-5.5` 并配置 `wire_api = "responses"`，核验 <a href="https://jvlangai.com/best/codex-api?utm_campaign=tutorial-share">166 家 Codex 稳定站 →</a></td></tr>
         <tr><td><strong>账单暴涨 / 缓存未命中</strong></td><td>未透传 Prompt Caching 或缓存按 30% 扣费</td><td>核对后台 `cache_read_input_tokens` 费率，对比 <a href="https://jvlangai.com/models/claude-sonnet-4-6?utm_campaign=tutorial-share">312 家 Sonnet 4.6 公开报价 →</a></td></tr>
       </tbody>
     </table>
+    <p style="margin-top:12px;">🌍 <strong>欧洲 / 英文版排雷：</strong><a href="./eea-troubleshoot.html">EEA & Global CLI Fix (EN/DE/FR) →</a> · ⚖️ <strong>双轨省钱对比：</strong><a href="https://2eu55.github.io/llm-api-pricing-vs-coding-plan/">中转站 vs 阿里云/火山方舟 Coding Plan →</a></p>
   </section>
 
   <section>

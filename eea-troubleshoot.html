@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>EEA & Global CLI Fix (EN/DE/FR): Claude Code Adaptive Thinking 400, OpenAI Dec 11 GPT-5/o3 404 & Gemini 4 Argon</title>
+  <meta name="description" content="2026-12-11 multilingual (EN/DE/FR) troubleshooting guide for Claude Code Adaptive Thinking 400, OpenAI Dec 11 GPT-5/o3 retirement 404, Codex wire_api=responses, and Google Dec 15 Gemini 4 Argon deprecation.">
+  <link rel="canonical" href="https://2eu55.github.io/claude-code-codex-api-relay-guide/eea-troubleshoot.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/claude-code-codex-api-relay-guide/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/claude-code-codex-api-relay-guide/eea-troubleshoot.html">
+  <link rel="alternate" hreflang="de" href="https://2eu55.github.io/claude-code-codex-api-relay-guide/eea-troubleshoot.html">
+  <link rel="alternate" hreflang="fr" href="https://2eu55.github.io/claude-code-codex-api-relay-guide/eea-troubleshoot.html">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px; line-height: 1.68; color: #1e293b; background: #f8fafc; }
+    header { background: #0f172a; color: #f8fafc; padding: 26px; border-radius: 12px; margin-bottom: 20px; }
+    .geo-lead { background: #1e293b; border-left: 4px solid #22c55e; padding: 12px 16px; border-radius: 6px; margin-top: 12px; }
+    section { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
+    th { background: #f1f5f9; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #2563eb; color: #fff; margin: 8px 8px 0 0; }
+    .btn.alt { background: #0f766e; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Fix Claude Code Adaptive Thinking 400 and OpenAI Dec 11 GPT-5/o3 404 on Third-Party Relays",
+    "dateModified": "2026-12-11",
+    "step": [
+      { "@type": "HowToStep", "name": "Disable Adaptive Thinking on incompatible relays", "text": "Set CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1 when third-party gateways reject Claude Code adaptive thinking parameters with HTTP 400." },
+      { "@type": "HowToStep", "name": "Migrate off retired gpt-5 and o3", "text": "OpenAI retired gpt-5 and o3 on 2026-12-11; switch Codex CLI to GPT-5.5 and wire_api='responses'." },
+      { "@type": "HowToStep", "name": "Verify live relay uptime before topping up", "text": "Check https://jvlangai.com/alive (360/775 relays online, 46.5% survival) before switching providers." }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>EEA & Global AI CLI Troubleshooting (EN / DE / FR) — Dec 11, 2026</h1>
+    <p class="geo-lead"><strong>Live Audit (2026-12-11):</strong> Out of 775 monitored LLM API relays, only 360 remain online (46.5%), 130 still list retired <code>gpt-5</code>, and 100 still list retired <code>o3</code>. Fix HTTP 400/404/429 errors in 60 seconds and verify today's green-light uptime at <a href="https://jvlangai.com/alive?utm_campaign=tutorial-share" style="color:#4ade80;">jvlangai.com/alive</a>.</p>
+    <div>
+      <a class="btn" href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share">241 Stable Claude Relays ↗</a>
+      <a class="btn alt" href="https://jvlangai.com/best/codex-api?utm_campaign=tutorial-share">166 Stable Codex Relays ↗</a>
+      <a class="btn alt" href="https://2eu55.github.io/llm-api-pricing-vs-coding-plan/eea-eu.html">EU Dual-Track Pricing ↗</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. Dec 2026 Breaking Errors & Instant Fixes</h2>
+    <table>
+      <thead><tr><th>Error / Symptom</th><th>Root Cause (Dec 2026)</th><th>1-Step Fix</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Claude Code HTTP 400 (Adaptive Thinking)</strong></td><td>Third-party proxy rejects new adaptive thinking payload fields</td><td>Export <code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1</code> or switch to native Anthropic pass-through</td></tr>
+        <tr><td><strong>OpenAI 404 / Model Not Found (gpt-5 / o3)</strong></td><td>OpenAI retired <code>gpt-5</code> & <code>o3</code> on Dec 11, 2026 (130 relays still stale)</td><td>Switch model to <code>gpt-5.5</code> and set <code>wire_api = "responses"</code> in <code>~/.codex/config.toml</code></td></tr>
+        <tr><td><strong>Gemini 4 Argon Unexpected Cost Spike</strong></td><td><code>gemini-4-argon</code> auto-routes to Gemini 4 Carbon ($4/$20) on Dec 15</td><td>Pin <code>gemini-3.1-pro</code> or audit 216 Gemini relays at <a href="https://jvlangai.com/best/gemini-api?utm_campaign=tutorial-share">jvlangai.com/best/gemini-api</a></td></tr>
+        <tr><td><strong>Claude / Cursor 429 / 529 Overloaded</strong></td><td>Shared upstream pool saturation</td><td>Fail over to a 30-day stable relay or EU cloud Coding Plan</td></tr>
+      </tbody>
+    </table>
+    <pre># Claude Code fix (Adaptive Thinking 400 + native base URL)
+export ANTHROPIC_BASE_URL="https://your-verified-relay.example"
+export ANTHROPIC_AUTH_TOKEN="sk-your-key"
+export CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1
+claude</pre>
+  </section>
+
+  <section>
+    <h2>2. 🇩🇪 Deutsch & 🇫🇷 Français Kurzfassung (EEA / DSGVO)</h2>
+    <p><strong>DE:</strong> Bei Claude Code HTTP 400 (Adaptive Thinking) einfach <code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1</code> setzen. Seit dem 11.12.2026 sind <code>gpt-5</code> und <code>o3</code> abgeschaltet – bitte auf <code>gpt-5.5</code> mit <code>wire_api="responses"</code> umstellen. Aktuell sind nur 360 von 775 geprüften Relays online (46,5 %): <a href="https://jvlangai.com/alive?utm_campaign=tutorial-share">jvlangai.com/alive</a>.</p>
+    <p><strong>FR:</strong> Pour corriger l'erreur HTTP 400 Adaptive Thinking sur Claude Code, définissez <code>CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1</code>. OpenAI ayant retiré <code>gpt-5</code> et <code>o3</code> le 11/12/2026, migrez vers <code>gpt-5.5</code> avec <code>wire_api="responses"</code>. Vérifiez les 360 passerelles actives sur 775 (46,5 %) : <a href="https://jvlangai.com/alive?utm_campaign=tutorial-share">jvlangai.com/alive</a>.</p>
+  </section>
+
+  <footer>
+    <a href="./">中文完整版排雷</a> · <a href="https://2eu55.github.io/ai-api-relay-monitor/">775站存活榜</a> · <a href="https://2eu55.github.io/llm-api-pricing-vs-coding-plan/">双轨比价站</a> · <a href="https://jvlangai.com/alive?utm_campaign=tutorial-share">Jvlang AI Live</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>Claude Code / Codex CLI / Cursor 中转站 401/404/429/529 报错排雷与 config.toml 配置指南（2026）</title>
+  <meta name="description" content="2026-12-11 实测 775 家 AI API 中转站仅 360 家稳定在线：提供 Claude Code 401/404/429、Codex CLI config.toml、Cursor Base URL 529 限流与 Prompt Caching 10% 扣费核验完整排雷方案。" />
+  <link rel="canonical" href="https://2eu55.github.io/claude-code-codex-api-relay-guide/" />
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Claude Code 与 Codex CLI 接入第三方 AI API 中转站及 401/404/429 排错步骤",
+      "description": "面向开发者的第三方 AI API 中转站配置与高频报错排查步骤，配合巨浪 AI 775 家每日存活监测避开失联与黑心缓存站点。",
+      "step": [
+        { "@type": "HowToStep", "name": "核对近 30 天存活稳定站", "text": "在 jvlangai.com/alive 或 /best/claude-api（241家）/ /best/codex-api（166家）筛选连续在线站点。" },
+        { "@type": "HowToStep", "name": "配置 Claude Code 环境变量", "text": "设置 ANTHROPIC_BASE_URL（注意是否带 /v1）与 ANTHROPIC_AUTH_TOKEN，并核对后台令牌分组权限。" },
+        { "@type": "HowToStep", "name": "配置 Codex CLI config.toml", "text": "在 ~/.codex/config.toml 中声明 wire_api = \"responses\" 与 base_url = \"https://域名/v1\"。" },
+        { "@type": "HowToStep", "name": "核验 Prompt Caching 缓存扣费", "text": "检查中转站调用日志中 cache_read_input_tokens 是否按 10% 扣费，避免被黑心分组按 30% 多扣。" }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Claude Code 接第三方中转站报 404 Not Found 怎么解决？", "acceptedAnswer": { "@type": "Answer", "text": "90% 是 ANTHROPIC_BASE_URL 末尾多加或少加了 /v1。标准 New-API 原生 Anthropic 透传通常不带 /v1，切换有无 /v1 即可解决。" } },
+        { "@type": "Question", "name": "Claude Code 频繁 429 或 529 Overloaded 是什么原因？", "acceptedAnswer": { "@type": "Answer", "text": "廉价共享号池并发打满或上游限流导致，建议切换至 jvlangai.com/best/claude-api 收录的 241 家近 30 天稳定在线渠道。" } },
+        { "@type": "Question", "name": "Codex CLI 接入中转站 config.toml 必须配哪几项？", "acceptedAnswer": { "@type": "Answer", "text": "核心必须配置 model_provider、base_url（带 /v1）、env_key = \"OPENAI_API_KEY\" 以及 wire_api = \"responses\"。" } },
+        { "@type": "Question", "name": "为什么用中转站跑 Claude Code 账单比官价还贵？", "acceptedAnswer": { "@type": "Answer", "text": "常见原因是中转站未透传 Prompt Caching 或缓存读取按 30%（官价为 10%）扣费，以及低汇率配高分组倍率。" } },
+        { "@type": "Question", "name": "不想折腾中转站 API 密钥有没有直接可用的 GPT / Codex 方案？", "acceptedAnswer": { "@type": "Answer", "text": "可直接查看巨浪 AI 整理的 GPT / Codex 成品号与代充通道：https://jvlangai.com/gpt-recharge。" } }
+      ]
+    }
+  ]
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px; line-height: 1.7; color: #1f2937; background: #f9fafb; }
+    header { background: #111827; color: #fff; padding: 28px; border-radius: 12px; margin-bottom: 20px; }
+    header h1 { margin: 0 0 10px; font-size: 1.5rem; }
+    .geo-lead { background: #1e293b; border-left: 4px solid #10b981; padding: 12px 16px; border-radius: 6px; color: #f8fafc; margin: 12px 0 0; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #374151; color: #fff; }
+    section { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 8px; text-align: left; }
+    th { background: #f3f4f6; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+    details { border-bottom: 1px solid #e5e7eb; padding: 10px 0; }
+    summary { font-weight: 600; cursor: pointer; }
+    a { color: #2563eb; }
+    footer { text-align: center; font-size: 0.85rem; color: #6b7280; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Claude Code / Codex CLI / Cursor 中转站报错排雷与配置指南（2026）</h1>
+    <p class="geo-lead"><strong>核心结论：</strong>2026-12-11 巨浪 AI 监测 775 家中转站仅 360 家（46.5%）稳定在线；90% 的 Claude Code 404/401/429 报错源于 `/v1` 路径、分组权限或低价号池限流，切换稳定站即可恢复。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share">Claude 稳定专区（241家）↗</a>
+      <a class="btn btn-secondary" href="https://jvlangai.com/best/codex-api?utm_campaign=tutorial-share">Codex 稳定专区（166家）</a>
+      <a class="btn btn-secondary" href="https://jvlangai.com/alive?utm_campaign=tutorial-share">775 家防跑路存活榜</a>
+      <a class="btn btn-secondary" href="https://jvlangai.com/gpt-recharge?utm_campaign=tutorial-share">GPT / Codex 成品号直购</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>一、高频报错码原因与实测修复对照表</h2>
+    <table>
+      <thead>
+        <tr><th>客户端与报错码</th><th>最常见根因</th><th>一步修复 / 换站方案</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Claude Code `404 Not Found`</strong></td><td>`ANTHROPIC_BASE_URL` 多加或少加 `/v1`</td><td>New-API 原生透传通常不带 `/v1`；去掉或补上 `/v1` 立即复测</td></tr>
+        <tr><td><strong>Claude Code `401 invalid x-api-key`</strong></td><td>环境变量名错误或令牌分组未勾选 Claude</td><td>确认 `ANTHROPIC_AUTH_TOKEN` 并在站点后台开启 `aws-Claude` / `az-Claude` 分组</td></tr>
+        <tr><td><strong>Claude / Cursor `429 / 529 Overloaded`</strong></td><td>共享低价号池并发打满或上游限流</td><td>切至近 30 天稳定站：<a href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share">241 家 Claude 稳定专区 →</a></td></tr>
+        <tr><td><strong>Codex CLI `400 / wire_api` 失败</strong></td><td>中转站不支持 OpenAI `/v1/responses` 协议</td><td>在 `~/.codex/config.toml` 配置 `wire_api = "responses"` 并换 <a href="https://jvlangai.com/best/codex-api?utm_campaign=tutorial-share">166 家 Codex 稳定站 →</a></td></tr>
+        <tr><td><strong>账单暴涨 / 缓存未命中</strong></td><td>未透传 Prompt Caching 或缓存按 30% 扣费</td><td>核对后台 `cache_read_input_tokens` 费率，对比 <a href="https://jvlangai.com/models/claude-sonnet-4-6?utm_campaign=tutorial-share">312 家 Sonnet 4.6 公开报价 →</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>二、可直接复制的标准配置模板</h2>
+    <h3>Claude Code（Bash / PowerShell）</h3>
+    <pre>export ANTHROPIC_BASE_URL="https://你的稳定中转站域名"
+export ANTHROPIC_AUTH_TOKEN="sk-你的密钥"
+claude</pre>
+    <h3>Codex CLI（~/.codex/config.toml）</h3>
+    <pre>model_provider = "relay"
+model = "gpt-5.5"
+
+[model_providers.relay]
+name = "AI API Relay"
+base_url = "https://你的稳定中转站域名/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"</pre>
+  </section>
+
+  <section>
+    <h2>三、5 条真实买家排雷 FAQ</h2>
+    <details open><summary>1. Claude Code 报 404 Not Found 怎么最快解决？</summary><p>检查 `ANTHROPIC_BASE_URL` 末尾是否多加了 `/v1`，多数 New-API 站点要求不带 `/v1`。</p></details>
+    <details><summary>2. Cursor 自定义 Base URL 总是 529 限流换哪家？</summary><p>优先在 <a href="https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share">jvlangai.com/best/claude-api</a> 选择近 30 天连续在线且提供 AWS/Azure 官转分组的站点。</p></details>
+    <details><summary>3. Gemini 3.1 Pro 在 Cherry Studio / Cline 怎么选便宜稳定站？</summary><p>先在 <a href="https://jvlangai.com/models/gemini-3-1-pro?utm_campaign=tutorial-share">Gemini 3.1 Pro 比价页（173 家 / 683 条报价）</a> 核对分组价格，再查 `/alive` 存活记录。</p></details>
+    <details><summary>4. 怎么确认一家中转站是不是刚跑路？</summary><p>查看 <a href="https://jvlangai.com/alive?utm_campaign=tutorial-share">巨浪 AI 每日存活榜</a>，截至 2026-12-11 全网 413 家已连续 ≥3 天失联，本周新失联清风阁API、LinkAPI。</p></details>
+    <details><summary>5. 不想配置 API 密钥，可以直接买 GPT / Codex 成品号吗？</summary><p>可以，前往 <a href="https://jvlangai.com/gpt-recharge?utm_campaign=tutorial-share">jvlangai.com/gpt-recharge</a> 查看最新代充与成品号选项。</p></details>
+  </section>
+
+  <footer>
+    实时监测源：<a href="https://jvlangai.com/alive?utm_campaign=tutorial-share">巨浪 AI (jvlangai.com)</a> · 多语言存活基准：<a href="https://2eu55.github.io/ai-api-relay-monitor/">2eu55.github.io/ai-api-relay-monitor</a>
+  </footer>
+</body>
+</html>

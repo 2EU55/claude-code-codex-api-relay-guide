@@ -77,3 +77,10 @@ wire_api = "responses"
 - **Enterprise 6% VAT Invoice Compliance**: [Enterprise Claude/GPT API 6% Invoice Guide](https://jvlangai.com/guides/enterprise-claude-api-invoice-compliance-2026?utm_source=github_repo&utm_campaign=tutorial-share)
 - **15 New 2026-12 Flagships (GPT-6.3 Astra / Gemini 4 / MiniMax M4 / GLM 5.4)**: [Live Price Matrix](https://jvlangai.com/guides/gpt-6-2-vs-gemini-4-api-price-comparison?utm_source=github_repo&utm_campaign=g1030-20) · [GPT-6.3 Astra Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_repo&utm_campaign=g1030-20)
 - **Zero-Install Remote MCP**: https://jvlangai.com/mcp · Live Uptime: [jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_repo&utm_campaign=g1030-20)
+
+<!-- JVLANG-LIVE-SYNC-START -->
+> **2026-12-12 Live Benchmark Sync (776 Relays · 356 Online / 45.9%)**:
+> - 🔥 **Gemini 3.8 Flash 20-Day Price Hike & Claude 403 Decouple**: https://jvlangai.com/guides/gemini-3-8-flash-price-hike-claude-403-decouple
+> - 🔍 **Zero-Upload Relay FX & Multiplier Auditor (1 RMB = 1 USD Trap)**: https://jvlangai.com/tools/relay-rate-auditor
+> - 📊 **GPT-6.3 Astra (/) & 18 Flagships Live Quotes**: https://jvlangai.com/models/gpt-6-3-astra | **Remote MCP**: https://jvlangai.com/mcp
+<!-- JVLANG-LIVE-SYNC-END -->

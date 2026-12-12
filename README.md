@@ -1,5 +1,10 @@
 # Claude Code / Codex CLI / Cursor / Cherry Studio 第三方 AI API 中转站接入与报错排雷指南（2026）
 
+<!-- JVLANG_LIVE_SNAPSHOT -->
+> **2026-12-12 Live Audit (356/776 Relays Online · 45.9% · 413 Offline Alerts)**: [30s Zero-Upload Anti-Nerf Blind Test](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Context Cache Simulator](https://jvlangai.com/tools/context-cache-simulator?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [GPT-6.3 Astra ($8/$40)](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Gemini 4 Argon Dec 15 EOL](https://jvlangai.com/models/gemini-4-argon?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Live Uptime Board](https://jvlangai.com/alive?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11)
+<!-- JVLANG_LIVE_SNAPSHOT -->
+
+
 [![Claude Stable](https://img.shields.io/badge/Claude%20API-241%20Stable%20Relays-6366f1?style=flat-square)](https://jvlangai.com/best/claude-api?utm_campaign=tutorial-share)
 [![Codex Stable](https://img.shields.io/badge/Codex%20%2F%20GPT--5-166%20Stable%20Relays-10b981?style=flat-square)](https://jvlangai.com/best/codex-api?utm_campaign=tutorial-share)
 [![Anti-Scam](https://img.shields.io/badge/Daily%20Alive%20Check-775%20Providers-f59e0b?style=flat-square)](https://jvlangai.com/alive?utm_campaign=tutorial-share)
